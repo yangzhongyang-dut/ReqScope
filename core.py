@@ -48,7 +48,10 @@ def analyze(source, path):
                 counts.visit(stmt)
             sig = ("async " if isinstance(node, ast.AsyncFunctionDef) else "")
             sig += "(" + ast.unparse(node.args) + ")"
-            rows[key] = dict(line=node.lineno, sig=sig, branch=counts.branch,
+            if ast.get_docstring(node, clean=False) is not None:
+                node.body = node.body[1:]
+            digest = hashlib.sha256(ast.dump(node).encode()).hexdigest()
+            rows[key] = dict(digest=digest, line=node.lineno, sig=sig, branch=counts.branch,
                              handlers=counts.handlers, raises=counts.raises)
     walk(tree.body, "")
     return rows
@@ -72,5 +75,6 @@ def compare(old, new):
         if a is None or b is None:
             status = "新增" if a is None else "移除"
         else:
-            status = "指标变化" if any(a[k] != b[k] for k in a if k != "line") else "指标相同"
+            status = "指标变化" if any(a[k] != b[k] for k in a if k not in ("line", "digest")) else ("结构变化" if a["digest"] != b["digest"] else "未变")
         yield key, status, a, b
+
