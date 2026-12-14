@@ -1,5 +1,6 @@
 """Build an offline report and a queryable snapshot."""
 import csv
+from difflib import unified_diff
 import sqlite3
 import webbrowser
 from collections import Counter
@@ -41,8 +42,13 @@ def build(folder):
             return " → ".join(escape(str(r[field])) if r else "—" for r in (a,b))
         path, qual = name.split(":")
         cells = "".join("<td>"+pair(k)+"</td>" for k in ("line","branch","handlers","raises"))
+        diff = ""
+        if status != "未变":
+            lines = [(r or {}).get("code","").splitlines() for r in (a,b)]
+            delta = unified_diff(*lines, *HASHES, lineterm="")
+            diff = "<pre>" + escape("\n".join(delta)) + "</pre>"
         body.append(f'<tr data-kind="{status}"><td>{status}</td><td><small>{path}</small><br>'
-                    f'<details><summary>{qual}</summary>{pair("sig")}</details></td>{cells}</tr>')
+                    f'<details><summary>{qual}</summary>{pair("sig")}{diff}</details></td>{cells}</tr>')
     page = Path(__file__).with_name("template.html").read_text(encoding="utf-8-sig")
     target = (folder / "index.html").resolve()
     target.write_text(page.replace("@cards",cards).replace("@rows","".join(body)),encoding="utf8")
@@ -58,3 +64,4 @@ if __name__ == "__main__":
     target = build(args.out)
     if args.open:
         webbrowser.open(target.as_uri())
+

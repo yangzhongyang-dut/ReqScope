@@ -1,13 +1,13 @@
 <!doctype html><html lang="zh"><meta charset="utf-8"><title>ReqScope · 版本比较</title>
 <style>
-body{margin:4% auto;width:92%;max-width:1120px;background:#f4f7fb;color:#163453;font:16px system-ui}
+pre{white-space:pre-wrap;font-size:13px}body{margin:4% auto;width:92%;max-width:1120px;background:#f4f7fb;color:#163453;font:16px system-ui}
 small,b{color:#00776a}button,input{background:white;color:inherit;border:1px solid #c7d6e2;padding:12px;margin:4px;border-radius:8px}
 button,summary{cursor:pointer}button:hover,button.active,th{background:#163453;color:white}button.active b,button:hover b{color:#78e5cf}
 table{width:100%;border-collapse:collapse;background:white}td,th{padding:12px;text-align:left;border-bottom:1px solid #e4eef5;white-space:nowrap}
 td:nth-child(2){white-space:normal;overflow-wrap:anywhere;width:45%}th{position:sticky;top:0}summary{font-weight:600}tr:hover{background:#eaf8f6}
 </style>
 <small>REQSCOPE　/　静态分析</small><h1>Requests　2.25.1 → 2.32.3</h1>
-<p>按分类筛选，点击函数名展开两版参数。结构变化指指标相同但语法树不同。横线表示该版本没有对应定义。</p>
+<p>按分类筛选，点击函数名展开两版参数及变化项的代码差异（AST 还原，行号以定义行列为准）。结构变化指指标相同但语法树不同。横线表示该版本没有对应定义。</p>
 <button value="" onclick="filterRows('')">全部</button>@cards
 <input id="q" placeholder="模块或函数名" oninput="filterRows(kind)"> <span id="total"></span>
 <table><thead><tr><th>分类</th><th>模块与函数</th><th>定义行</th><th>分支</th><th>except</th><th>raise</th></tr></thead>
@@ -25,3 +25,4 @@ function filterRows(value){
 }
 filterRows('指标变化');
 </script></html>
+
